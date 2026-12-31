@@ -585,17 +585,18 @@ func (g *GenStatusCodeResponses) UnmarshalJSON(data []byte) error {
 // GenOperation represents an operation for code generation
 type GenOperation struct {
 	GenCommon
-	Package      string
-	ReceiverName string
-	Name         string
-	Summary      string
-	Description  string
-	Method       string
-	Path         string
-	BasePath     string
-	Tags         []string
-	UseTags      bool
-	RootPackage  string
+	Package       string
+	ReceiverName  string
+	Name          string
+	Summary       string
+	AnchorHeading string // heading text used by markdownDocs to compute iWiki-compatible anchors
+	Description   string
+	Method        string
+	Path          string
+	BasePath      string
+	Tags          []string
+	UseTags       bool
+	RootPackage   string
 
 	Imports        map[string]string
 	DefaultImports map[string]string

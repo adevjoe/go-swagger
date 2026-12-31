@@ -464,6 +464,12 @@ func (b *codeGenOpBuilder) MakeOperation() (GenOperation, error) {
 		}
 	}
 
+	anchorHeading := markdownBlock(trimBOM(operation.Summary))
+	if anchorHeading == "" {
+		anchorHeading = swag.ToHumanNameLower(b.Name)
+	}
+	anchorHeading = anchorHeading + " (*" + b.Name + "*)"
+
 	return GenOperation{
 		GenCommon: GenCommon{
 			Copyright:        b.GenOpts.Copyright,
@@ -484,6 +490,7 @@ func (b *codeGenOpBuilder) MakeOperation() (GenOperation, error) {
 		Imports:              b.Imports,
 		Params:               params,
 		Summary:              trimBOM(operation.Summary),
+		AnchorHeading:        anchorHeading,
 		QueryParams:          qp,
 		PathParams:           pp,
 		HeaderParams:         hp,
